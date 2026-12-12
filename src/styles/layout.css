@@ -1,0 +1,60 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #cbd8e2 0%, #dcd9d2 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  overflow: hidden;
+}
+
+/* 9:19.5 手机竖屏容器（白昼柔光海岸基调） */
+#phone-frame {
+  position: relative;
+  height: 96vh;
+  aspect-ratio: 9 / 19.5;
+  max-width: 100vw;
+  background: #dfdcd5;
+  touch-action: none;
+  border-radius: 38px;
+  box-shadow:
+    0 24px 68px rgba(38, 62, 82, 0.24),
+    0 0 42px rgba(255, 255, 255, 0.45),
+    inset 0 0 2px rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+}
+
+@media (max-aspect-ratio: 9/18) {
+  #phone-frame {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  }
+}
+
+/* 底层 WebGL 海浪流体与退潮湿沙痕迹画布 + 顶层高精度微粒画布 */
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#ocean-canvas {
+  z-index: 1;
+}
+
+#fx-canvas {
+  z-index: 2;
+}

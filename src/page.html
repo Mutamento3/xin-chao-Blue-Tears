@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>心潮 - 情绪海岸线</title>
+<!-- styles -->
+</head>
+<body>
+
+  <div id="phone-frame">
+<canvas id="ocean-canvas"></canvas>
+<canvas id="fx-canvas"></canvas>
+
+<div class="top-bar">
+  <div class="header-info">
+    <h1>心潮</h1>
+    <div class="header-meta">
+      <div class="meta-row">
+        <span class="meta-label">情绪标记</span>
+        <span class="meta-value mood-tag" id="emotion-tag-val">平静</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <!-- ON / OFF 状态切换按钮 -->
+    <button type="button" class="glass-btn toggle-pill-btn is-on" id="onoff-btn" aria-pressed="true" title="切换心潮监测开关">
+      <span class="toggle-dot"></span>
+      <span id="onoff-text">ON</span>
+    </button>
+
+    <!-- 三个点折叠菜单容器：点击展开下方一串 5 个同样尺寸样式的图标按钮 -->
+    <div class="more-menu-wrap" id="more-menu-wrap">
+      <button type="button" class="glass-btn icon-btn" id="more-btn" aria-expanded="false" title="展开功能菜单">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
+          <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
+          <circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </button>
+
+      <!-- 从上到下顺序：1.刷新  2.变更时间线  3.结算时间  4.沙画保持/渐隐  5.昼夜切换 -->
+      <div class="action-menu-stack" id="action-menu-stack" role="menu" aria-label="快捷工具菜单">
+        <!-- 1. 刷新 -->
+        <button type="button" class="glass-btn icon-btn" id="refresh-btn" title="刷新心潮状态">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-15.36-6.36L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 15.36 6.36L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+        </button>
+
+        <!-- 2. 变更时间线 -->
+        <button type="button" class="glass-btn icon-btn" id="timeline-btn" aria-expanded="false" title="查看变更时间线">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="6" y1="4" x2="6" y2="20"></line>
+            <circle cx="6" cy="7" r="2" fill="currentColor"></circle>
+            <circle cx="6" cy="12" r="2" fill="currentColor"></circle>
+            <circle cx="6" cy="17" r="2" fill="currentColor"></circle>
+            <line x1="11" y1="7" x2="19" y2="7"></line>
+            <line x1="11" y1="12" x2="17" y2="12"></line>
+            <line x1="11" y1="17" x2="19" y2="17"></line>
+          </svg>
+        </button>
+
+        <!-- 3. 结算时间 -->
+        <button type="button" class="glass-btn icon-btn" id="clock-btn" aria-expanded="false" title="查看结算与快照时间">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+        </button>
+
+        <!-- 4. 沙画保持/渐隐（笔图标：点一下保持不消失，再点一下清空并恢复15秒消失） -->
+        <button type="button" class="glass-btn icon-btn" id="sand-pen-btn" aria-pressed="false" title="沙画常驻保持 / 清空并恢复15秒渐隐">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+            <path d="M2 2l7.586 7.586"></path>
+            <circle cx="11" cy="11" r="2"></circle>
+          </svg>
+        </button>
+
+        <!-- 5. 昼夜切换 -->
+        <button type="button" class="glass-btn icon-btn" id="daynight-btn" aria-pressed="false" title="切换白昼 / 夜间模式">
+          <svg viewBox="0 0 24 24" id="daynight-icon-svg" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 时钟下拉菜单：显示【最近结算】、【快照保存】和【情绪更新】三项时间 -->
+    <div class="clock-dropdown" id="clock-dropdown" role="menu">
+      <div class="time-record-item">
+        <span class="time-record-label">最近结算</span>
+        <span class="time-record-val" id="settle-time-val">2026/10/17 21:30:02</span>
+      </div>
+      <div class="time-record-item">
+        <span class="time-record-label">快照保存</span>
+        <span class="time-record-val" id="snapshot-time-val">2026/10/17 21:15:46</span>
+      </div>
+      <div class="time-record-item">
+        <span class="time-record-label">情绪更新</span>
+        <span class="time-record-val" id="emotion-update-time-val">2026/10/17 21:08:19</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 变更时间线页面（点击最右上角三个点按钮打开，记录过往变化里程碑与对应数值变化，数据暂留空） -->
+<div class="timeline-overlay" id="timeline-overlay" aria-hidden="true">
+  <div class="timeline-header">
+    <div class="timeline-title-group">
+      <h2>变更时间线</h2>
+      <p>过往变化里程碑与对应数值变化记录</p>
+    </div>
+    <button type="button" class="timeline-close-btn" id="timeline-close-btn" title="关闭时间线">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div class="timeline-body">
+    <div class="timeline-node">
+      <div class="timeline-card">
+        <div class="tl-row">
+          <span class="tl-field-label">记录时间</span>
+          <span class="tl-empty-slot"></span>
+        </div>
+        <div class="tl-row">
+          <span class="tl-field-label">变化里程碑</span>
+          <span class="tl-empty-slot"></span>
+        </div>
+        <div class="tl-row">
+          <span class="tl-field-label">对应数值变化</span>
+          <span class="tl-empty-slot"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-node">
+      <div class="timeline-card">
+        <div class="tl-row">
+          <span class="tl-field-label">记录时间</span>
+          <span class="tl-empty-slot"></span>
+        </div>
+        <div class="tl-row">
+          <span class="tl-field-label">变化里程碑</span>
+          <span class="tl-empty-slot"></span>
+        </div>
+        <div class="tl-row">
+          <span class="tl-field-label">对应数值变化</span>
+          <span class="tl-empty-slot"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-node">
+      <div class="timeline-card">
+        <div class="tl-row">
+          <span class="tl-field-label">记录时间</span>
+          <span class="tl-empty-slot"></span>
+        </div>
+        <div class="tl-row">
+          <span class="tl-field-label">变化里程碑</span>
+          <span class="tl-empty-slot"></span>
+        </div>
+        <div class="tl-row">
+          <span class="tl-field-label">对应数值变化</span>
+          <span class="tl-empty-slot"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="ui-container"></div>
+
+<!-- 沙滩漂流瓶与星星的点击交互层 -->
+<div id="relic-hit-layer">
+  <button type="button" class="relic-hit-btn" id="hit-bottle-1" title="拾起漂流瓶纸条" aria-label="拾起上方漂流瓶纸条"></button>
+  <button type="button" class="relic-hit-btn" id="hit-star" title="聆听沙滩星语" aria-label="查看沙滩星星面板"></button>
+  <button type="button" class="relic-hit-btn" id="hit-bottle-2" title="拾起漂流瓶纸条" aria-label="拾起下方漂流瓶纸条"></button>
+</div>
+
+<!-- 漂流瓶小纸条 & 星星面板 梦幻潮汐浮层（无科技感蓝色勾边） -->
+<div class="whisper-backdrop" id="whisper-backdrop" aria-hidden="true">
+  <!-- 漂流瓶展开的小纸条 -->
+  <div class="paper-note-card" id="paper-note-card" role="dialog" aria-label="漂流瓶纸条">
+    <div class="note-tag" id="note-tag-title">潮汐拾遗 · 纸条</div>
+    <p class="note-sentence" id="note-sentence-text">有些未曾说出口的牵挂，都被潮水悄悄折进了夜色里。</p>
+    <span class="whisper-dismiss-hint" id="close-note-btn">轻触任意处收起</span>
+  </div>
+
+  <!-- 星星打开的星语面板 -->
+  <div class="star-whisper-panel" id="star-whisper-panel" role="dialog" aria-label="星星面板">
+    <svg class="star-emblem-icon" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 3.5 C17.3 3.5 18.8 9.2 20.2 10.2 C21.6 11.2 27.5 11.4 28.0 12.7 C28.5 14.0 23.8 17.6 23.3 19.2 C22.8 20.8 24.5 26.5 23.3 27.3 C22.1 28.1 17.6 24.6 16.0 24.6 C14.4 24.6 9.9 28.1 8.7 27.3 C7.5 26.5 9.2 20.8 8.7 19.2 C8.2 17.6 3.5 14.0 4.0 12.7 C4.5 11.4 10.4 11.2 11.8 10.2 C13.2 9.2 14.7 3.5 16 3.5 Z" fill="rgba(82, 178, 212, 0.88)"/>
+    </svg>
+    <div class="star-panel-tag">海岸星语</div>
+    <p class="star-panel-sentence" id="star-sentence-text">散落在暗夜沙滩上的星屑，正替你守着心底最柔软的平静。</p>
+    <span class="whisper-dismiss-hint" id="close-star-btn">轻触任意处收起</span>
+  </div>
+</div>
+  </div>
+
+<!-- application -->
+</body>
+</html>

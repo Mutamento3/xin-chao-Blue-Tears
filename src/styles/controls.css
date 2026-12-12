@@ -1,0 +1,463 @@
+/* 顶部栏：左侧“心潮”标题与状态信息，右侧操作按钮组 */
+.top-bar {
+  position: absolute;
+  top: 4.2%;
+  left: 18px;
+  right: 16px;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.header-info {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.header-info h1 {
+  font-family: "PingFang SC", "Songti SC", "Noto Serif SC", Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.98);
+  text-shadow:
+    0 1px 8px rgba(22, 64, 92, 0.42),
+    0 0 18px rgba(255, 255, 255, 0.45);
+  line-height: 1.15;
+}
+
+/* 标题下方状态信息：情绪标记 */
+.header-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 1px;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  letter-spacing: 0.6px;
+}
+
+.meta-label {
+  color: rgba(242, 250, 255, 0.88);
+  font-weight: 400;
+  text-shadow: 0 1px 6px rgba(20, 60, 88, 0.45);
+}
+
+.meta-value {
+  color: #ffffff;
+  font-weight: 500;
+  text-shadow:
+    0 1px 6px rgba(20, 60, 88, 0.48),
+    0 0 10px rgba(255, 255, 255, 0.55);
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.meta-value.mood-tag::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+}
+
+/* 右上角白昼柔光磨砂按钮组（位于浅珍珠色沙滩上方，温润通透） */
+.top-actions {
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 1px;
+}
+
+.more-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 三个点按钮下方的垂直折叠图标菜单串（同样尺寸 28x28 与磨砂样式） */
+.action-menu-stack {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+  z-index: 22;
+}
+
+.action-menu-stack .icon-btn {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.86);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(255, 255, 255, 0.74);
+  pointer-events: none;
+  transition:
+    opacity 0.20s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+
+.action-menu-stack.open {
+  pointer-events: auto;
+}
+
+.action-menu-stack.open .icon-btn {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.action-menu-stack.open .icon-btn:nth-child(1) { transition-delay: 0.01s; }
+.action-menu-stack.open .icon-btn:nth-child(2) { transition-delay: 0.03s; }
+.action-menu-stack.open .icon-btn:nth-child(3) { transition-delay: 0.05s; }
+.action-menu-stack.open .icon-btn:nth-child(4) { transition-delay: 0.07s; }
+.action-menu-stack.open .icon-btn:nth-child(5) { transition-delay: 0.09s; }
+
+/* 沙画保持模式激活态（笔图标高亮提示） */
+.icon-btn.pen-keep-active {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: #ffffff;
+  color: #0e7490;
+  box-shadow:
+    0 0 12px rgba(46, 168, 204, 0.42),
+    0 4px 14px rgba(42, 76, 102, 0.16),
+    inset 0 1px 0 #ffffff;
+}
+
+/* ==================== 夜间模式 (Night Mode) 样式适配 ==================== */
+body.night-mode {
+  background: #010409;
+}
+
+body.night-mode #phone-frame {
+  background: #02060e;
+  box-shadow:
+    0 20px 70px rgba(0, 0, 0, 0.92),
+    0 0 50px rgba(0, 130, 255, 0.16),
+    inset 0 0 2px rgba(150, 220, 255, 0.20);
+}
+
+body.night-mode .glass-btn {
+  background: rgba(6, 20, 42, 0.58);
+  border: 1px solid rgba(125, 215, 255, 0.24);
+  color: rgba(220, 245, 255, 0.92);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(195, 240, 255, 0.14);
+}
+
+body.night-mode .glass-btn:hover {
+  background: rgba(12, 36, 72, 0.76);
+  border-color: rgba(145, 228, 255, 0.48);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.55),
+    0 0 12px rgba(0, 185, 255, 0.25);
+  color: #ffffff;
+}
+
+body.night-mode .toggle-pill-btn.is-on {
+  background: rgba(8, 38, 78, 0.72);
+  border-color: rgba(110, 220, 255, 0.45);
+  color: #e6fbff;
+  text-shadow: 0 0 8px rgba(0, 195, 255, 0.65);
+}
+
+body.night-mode .toggle-pill-btn.is-on .toggle-dot {
+  background: #5ef2ff;
+  box-shadow: 0 0 8px #00d2ff;
+}
+
+body.night-mode .toggle-pill-btn.is-off {
+  background: rgba(8, 14, 26, 0.82);
+  border-color: rgba(135, 165, 195, 0.22);
+  color: rgba(155, 180, 205, 0.72);
+}
+
+body.night-mode .icon-btn.active,
+body.night-mode .icon-btn.pen-keep-active {
+  background: rgba(16, 52, 98, 0.86);
+  border-color: rgba(130, 228, 255, 0.68);
+  box-shadow:
+    0 0 14px rgba(0, 185, 255, 0.42),
+    inset 0 1px 0 rgba(215, 248, 255, 0.25);
+  color: #7ce8ff;
+}
+
+body.night-mode .clock-dropdown {
+  background: rgba(4, 14, 30, 0.88);
+  border: 1px solid rgba(115, 210, 255, 0.28);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.78),
+    0 0 22px rgba(0, 150, 255, 0.16),
+    inset 0 1px 0 rgba(190, 238, 255, 0.15);
+}
+
+body.night-mode .time-record-item {
+  border-bottom-color: rgba(110, 195, 255, 0.12);
+}
+
+body.night-mode .time-record-label {
+  color: rgba(150, 208, 248, 0.72);
+}
+
+body.night-mode .time-record-val {
+  color: rgba(232, 247, 255, 0.95);
+}
+
+body.night-mode .timeline-overlay {
+  background: rgba(2, 8, 19, 0.86);
+}
+
+body.night-mode .timeline-header {
+  border-bottom-color: rgba(110, 200, 255, 0.16);
+}
+
+body.night-mode .timeline-title-group h2 {
+  color: rgba(232, 248, 255, 0.96);
+  text-shadow: 0 0 12px rgba(0, 185, 255, 0.45);
+}
+
+body.night-mode .timeline-title-group p,
+body.night-mode .tl-field-label {
+  color: rgba(155, 208, 245, 0.68);
+}
+
+body.night-mode .timeline-close-btn {
+  background: rgba(10, 30, 62, 0.65);
+  border-color: rgba(125, 215, 255, 0.28);
+  color: rgba(220, 245, 255, 0.9);
+}
+
+body.night-mode .timeline-card {
+  background: rgba(7, 20, 42, 0.56);
+  border-color: rgba(110, 195, 255, 0.24);
+}
+
+body.night-mode .whisper-backdrop {
+  background: radial-gradient(circle at 50% 52%, rgba(3, 10, 22, 0.46) 0%, rgba(1, 5, 13, 0.72) 100%);
+}
+
+body.night-mode .paper-note-card {
+  background:
+    radial-gradient(ellipse at 25% 18%, rgba(255, 250, 240, 0.13) 0%, transparent 65%),
+    radial-gradient(ellipse at 80% 85%, rgba(165, 210, 240, 0.10) 0%, transparent 60%),
+    linear-gradient(168deg, rgba(34, 44, 62, 0.86) 0%, rgba(21, 30, 46, 0.90) 52%, rgba(15, 23, 38, 0.86) 100%);
+  box-shadow: 0 24px 55px rgba(0, 3, 10, 0.78), 0 0 42px rgba(180, 215, 245, 0.09);
+}
+
+body.night-mode .note-tag,
+body.night-mode .star-panel-tag {
+  color: rgba(190, 222, 248, 0.62);
+}
+
+body.night-mode .note-sentence,
+body.night-mode .star-panel-sentence {
+  color: rgba(242, 246, 252, 0.95);
+}
+
+body.night-mode .whisper-dismiss-hint {
+  color: rgba(175, 200, 225, 0.48);
+}
+
+body.night-mode .star-whisper-panel {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(210, 238, 255, 0.14) 0%, rgba(120, 185, 235, 0.05) 45%, transparent 75%),
+    radial-gradient(ellipse at 50% 50%, rgba(16, 32, 58, 0.84) 0%, rgba(8, 17, 34, 0.78) 72%, rgba(4, 10, 22, 0.55) 100%);
+  box-shadow: 0 26px 64px rgba(0, 3, 10, 0.82), 0 0 54px rgba(145, 205, 255, 0.11);
+}
+
+.glass-btn {
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  color: rgba(44, 74, 98, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 4px 14px rgba(52, 80, 102, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-btn:hover {
+  background: rgba(255, 255, 255, 0.76);
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 6px 18px rgba(45, 75, 98, 0.16),
+    0 0 12px rgba(255, 255, 255, 0.65);
+  color: #1d3b54;
+}
+
+.glass-btn:active {
+  transform: scale(0.95);
+}
+
+/* ON / OFF 切换胶囊按钮 */
+.toggle-pill-btn {
+  padding: 0 10px 0 8px;
+  gap: 5px;
+  min-width: 50px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+
+.toggle-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2ea8cc;
+  box-shadow: 0 0 6px rgba(46, 168, 204, 0.65);
+  transition: all 0.25s ease;
+}
+
+.toggle-pill-btn.is-on {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(255, 255, 255, 0.92);
+  color: #234b68;
+}
+
+.toggle-pill-btn.is-off {
+  background: rgba(228, 226, 220, 0.56);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: rgba(95, 110, 122, 0.68);
+  text-shadow: none;
+}
+
+.toggle-pill-btn.is-off .toggle-dot {
+  background: #96a4b0;
+  box-shadow: none;
+}
+
+/* 圆形图标按钮（刷新 / 时钟表盘 / 更多） */
+.icon-btn {
+  width: 28px;
+  padding: 0;
+}
+
+.icon-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icon-btn.spinning svg {
+  transform: rotate(360deg);
+}
+
+.icon-btn.active {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: #ffffff;
+  box-shadow:
+    0 6px 18px rgba(42, 76, 102, 0.18),
+    inset 0 1px 0 #ffffff;
+  color: #183a54;
+}
+
+/* 时钟表盘下拉菜单：白昼珍珠磨砂卡片 */
+.clock-dropdown {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  width: 186px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: rgba(250, 249, 246, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 14px 34px rgba(38, 64, 86, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 20;
+}
+
+.clock-dropdown.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.time-record-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(80, 118, 145, 0.12);
+}
+
+.time-record-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.time-record-label {
+  font-size: 10.5px;
+  color: rgba(74, 108, 134, 0.78);
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.time-record-label::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #3aa6c9;
+  box-shadow: 0 0 4px rgba(58, 166, 201, 0.55);
+}
+
+.time-record-val {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  color: rgba(34, 62, 84, 0.92);
+  font-variant-numeric: tabular-nums;
+  padding-left: 9px;
+}
