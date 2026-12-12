@@ -1,10 +1,11 @@
-# 心潮 · Heart Tide
+# 心潮-蓝眼泪 · xin-chao/‌Blue Tears
 
 【心潮·念】专用前端美化设计。
 原项目指路：https://github.com/tianyupaipai-cmd/xinchao-nian
-感谢派派日记老师开源心潮项目！
+感谢派派日记老师开源心潮·念！非常爱！
 
-这是一个可以用手指改变海岸线的交互网页。拖动 16 项指标，海浪会沿着新的岸线起伏。切到夜晚，留在沙滩上的笔迹会泛起蓝光。
+这是一个可以用手指改变海岸线的交互样板。拖动 16 项指标，海浪会沿着新的岸线起伏。切到夜晚，留在沙滩上的笔迹会泛起蓝光。
+接入心潮时让机的真实数值变化挂钩上去即可。
 
 **[下载单文件网页](https://github.com/kamukurakuroha/heart-tide/releases/latest/download/index.html)**，保存后用支持 WebGL 的浏览器打开。也可以从仓库下载 ZIP，解压后双击根目录的 `index.html`。运行时无需联网或安装依赖。
 
