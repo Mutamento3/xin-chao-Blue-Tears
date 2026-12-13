@@ -1,0 +1,145 @@
+/* =========================================================
+   心潮（la marée）
+   一台手机竖屏的舞台，手机上铺满、按真实高度排；海和沙滩在两张画布上（js/sea.js、js/shore.js），这里只管压在上面的平面
+   配色和字体是「流明的家」的那一套；夜潮只换 .night 里这一组变量
+   ========================================================= */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#f3f0f7}
+body{display:grid;place-items:center;-webkit-font-smoothing:antialiased}
+body:has(.night){background:#0c0b14}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.shell{position:fixed;inset:0;overflow:hidden;background:#e6e2ec;touch-action:none;font:300 10px/1 var(--cn);color:var(--ink);
+  --ink:#4a4256;--ink-2:#7a7088;--ink-3:#aaa2b6;--hair:#8e8799;--mark:#6e5f86;--lav:#bba5d8;--lav-2:#9a83bd;--node:#fbfafd;--halo:251,250,253;
+  --glow:0 0 2px rgba(var(--halo),.95),0 0 6px rgba(var(--halo),.85),0 0 14px rgba(var(--halo),.6);
+  --fog:rgba(243,240,247,.88);--paper:#f5f2f9;--paper-edge:rgba(110,95,134,.14);--paper-shade:rgba(110,95,134,.16);
+  --cn:"Noto Serif SC","Songti SC",serif;--fr:"Bodoni Moda","Didot",serif;--it:"Cormorant Garamond","Didot",serif;--mono:"IBM Plex Mono",Menlo,monospace;
+  --ease:cubic-bezier(.22,.61,.24,1);--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+.shell.night{background:#02060e;
+  --ink:#ece4f8;--ink-2:#d6ccee;--ink-3:#a99ec8;--hair:#c9bde8;--mark:#cbbde8;--lav-2:#dccff5;--node:#10182c;--halo:3,9,22;
+  --glow:0 0 1px rgba(var(--halo),1),0 0 3px rgba(var(--halo),1),0 0 6px rgba(var(--halo),.95),0 0 12px rgba(var(--halo),.85),0 0 22px rgba(var(--halo),.6);
+  --fog:rgba(9,13,28,.88);--paper:#1c1a2b;--paper-edge:rgba(187,165,216,.24);--paper-shade:rgba(0,0,0,.6)}
+.shell.flat{background:linear-gradient(100deg,#dfe6f3 0%,#e6e2ec 62%)}
+@media (min-width:600px){
+  .shell{position:relative;inset:auto;width:min(402px,calc((100dvh - 40px)*402/874));aspect-ratio:402/874;border-radius:44px;box-shadow:0 0 0 10px #fff,0 0 0 11px #dedae6,0 30px 80px rgba(70,50,110,.16)}
+  .shell.night{box-shadow:0 0 0 10px #17152a,0 0 0 11px #2c2846,0 30px 80px rgba(0,0,0,.6)}
+}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.shell svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+i[lang=fr]{font:italic 400 1em/1 var(--fr)}
+.no{font:300 6.4px/1 var(--mono);letter-spacing:.1em;color:var(--mark)}
+
+/* 开场：平面淡进来，海从第一帧就在 */
+@keyframes in{from{opacity:0}}
+.ready .top,.ready .rows,.ready .relics{animation:in .9s var(--ease) both}
+
+/* ---------- 顶栏：手写体标题 → 发丝线 + 薰衣草小方块 → 中文 · 右边开关和三枚图标 ---------- */
+.top{position:absolute;z-index:6;left:18px;right:8px;top:max(calc(var(--sat) + 6px),min(4.2%,34px));display:flex;align-items:flex-start;pointer-events:none}
+.top>*{pointer-events:auto}
+.title{display:flex;flex-direction:column;align-items:flex-start}
+.title h1,.title h2{font-weight:400}
+.script{display:block;padding:0 6px 0 1px;font:400 34px/.92 "Pinyon Script",cursive;letter-spacing:.01em;color:var(--ink);text-shadow:var(--glow)}
+.rule{position:relative;width:92px;margin:7px 0 7px 2px;border-top:.6px solid var(--hair)}
+.rule::after{content:"";position:absolute;right:-2px;top:-2.1px;width:3.6px;height:3.6px;background:var(--lav)}
+.sub{display:flex;align-items:baseline;gap:10px;padding-left:2px;white-space:nowrap;text-shadow:var(--glow)}
+.sub .zh{letter-spacing:.56em}
+.sub .note{font:300 6.4px/1 var(--mono);letter-spacing:.3em;color:var(--mark)}
+/* 标题下面一行：情绪标记；停着、取不到的时候换成那一句 */
+.mood{display:flex;align-items:baseline;gap:7px;margin:9px 0 0 2px;white-space:nowrap;font-size:8px;letter-spacing:.4em;color:var(--ink-2);text-shadow:var(--glow)}
+.mood i{font-size:11.5px;letter-spacing:.01em;color:var(--ink)}
+.mood b{display:inline-flex;align-items:center;gap:6px;margin-left:2px;font:400 10px/1 var(--cn);letter-spacing:.3em;color:var(--ink)}
+.mood b::before{content:"";width:3.6px;height:3.6px;background:var(--lav)}
+.acts{display:flex;align-items:center;margin:-3px 0 0 auto}
+.acts button{position:relative;height:34px;min-width:32px;display:grid;place-items:center;filter:drop-shadow(0 0 2px rgba(var(--halo),.9));transition:color .2s}
+.acts button[aria-pressed=true]{color:var(--lav-2)}
+.acts button:not(.power)[aria-pressed=true]::after{content:"";position:absolute;left:50%;bottom:1px;width:3.6px;height:3.6px;margin-left:-1.8px;background:var(--lav)}
+/* ON / OFF：一枚小方块 + 拉开字距的大写 */
+.power{display:flex!important;align-items:center;gap:7px;padding:0 9px 0 6px;color:var(--ink-2)}
+.power b{font:400 9.5px/1 "Italiana",serif;letter-spacing:.34em;margin-right:-.34em}
+.power i{width:4.6px;height:4.6px;border:.6px solid var(--mark);background:var(--node);transition:background .25s}
+.acts .power[aria-pressed=true]{color:var(--ink)}
+.power[aria-pressed=true] i{background:var(--lav)}
+.power:disabled{opacity:.5}
+
+/* ---------- 十六条测线：编号 + 法文 + 中文，发丝线伸到岸线，末端一枚空心小方块；读数跟着岸线走 ---------- */
+.rows{position:absolute;z-index:3;left:18px;right:0;top:max(17.6%,calc(var(--sat) + 106px),122px);bottom:max(3.6%,calc(var(--sab) + 6px));display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.row{position:relative;height:24px}
+/* 样板里测线能拖：按住一条左右拖改它的读数 */
+.row{pointer-events:auto;cursor:ew-resize}
+.row.drag .line{border-top-color:var(--lav-2)}
+.row.drag .line::after{background:var(--lav-2);border-color:var(--lav-2)}
+.row.drag .fr,.row.drag .val{color:var(--lav-2)}
+.row.gap{margin-top:9px}
+.lab{position:absolute;left:0;bottom:7px;display:flex;align-items:baseline;white-space:nowrap;text-shadow:var(--glow)}
+.lab .no{width:15px;letter-spacing:.08em}
+.lab .fr{font:italic 400 12.5px/1 var(--fr);letter-spacing:.012em}
+.lab .zh{margin-left:7px;font-size:9px;letter-spacing:.42em;color:var(--ink-2)}
+.lab .tr{margin-left:1px;font-size:7px;color:var(--mark)}
+.val{position:absolute;left:0;bottom:6px;font:300 17px/1 var(--it);font-feature-settings:"lnum" 1;letter-spacing:.02em;white-space:nowrap;text-shadow:var(--glow)}
+.val::after{content:"%";margin-left:1.5px;font:300 6px/1 var(--mono);vertical-align:7px;color:var(--mark)}
+.val.none{color:var(--ink-3)}
+.val.none::after{content:none}
+.line{position:absolute;left:0;bottom:2px;height:0;border-top:.6px solid var(--hair);box-shadow:0 0 2.5px rgba(var(--halo),.9)}
+.line::before{content:"";position:absolute;left:0;top:-3.2px;width:.6px;height:5.8px;background:var(--hair)}
+.line::after{content:"";position:absolute;right:-2.3px;top:-2.6px;width:4.6px;height:4.6px;background:var(--node);border:.6px solid var(--mark);box-shadow:0 0 3px rgba(var(--halo),.9);transition:background .3s}
+.row.lead .line::after{background:var(--lav)}   /* 眼下给潮水定色的那一项 */
+
+/* ---------- 沙滩上的漂流瓶与星星：四个直角框住，左上一个编号，法文 + 中文 ---------- */
+.relics{position:absolute;inset:0;z-index:4;pointer-events:none}
+.relic{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;color:var(--mark);transition:color .25s;background-repeat:no-repeat;
+  background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);
+  background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;
+  background-size:7px .6px,.6px 7px,7px .6px,.6px 7px,7px .6px,.6px 7px,7px .6px,.6px 7px}
+.relic:active{color:var(--lav-2)}
+.relic .no{position:absolute;left:0;bottom:calc(100% + 5px);text-shadow:var(--glow)}
+.relic .lab{left:15px;bottom:calc(100% + 4px);gap:6px;font-size:8px;letter-spacing:.42em;color:var(--ink-2)}
+.relic .lab i{font-size:11px;letter-spacing:.01em;color:var(--ink)}
+@media (hover:hover){.relic:hover,.acts button:hover{color:var(--lav-2)}}
+
+/* ---------- 盖在上面的两张：时间线（一层雾）和纸条 ---------- */
+.sheet{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .28s var(--ease)}
+.sheet.open{opacity:1;pointer-events:auto}
+
+.chron{z-index:30;display:flex;flex-direction:column;padding:max(calc(var(--sat) + 6px),min(4.2%,34px)) 22px 0 26px;background:var(--fog);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.chron header{display:flex;justify-content:space-between;align-items:flex-start}
+.chron header button{width:34px;height:34px;margin:-3px -9px 0 0;display:grid;place-items:center}
+.chron .script,.chron .sub{text-shadow:none}
+/* 三个时刻：法文 + 中文 …… 等宽的时间 */
+.times{margin:24px 0 0 2px;display:grid;gap:11px}
+.times div{display:flex;align-items:baseline;gap:10px}
+.times dt{display:flex;align-items:baseline;gap:7px;font-size:8.5px;letter-spacing:.4em;color:var(--ink-2);white-space:nowrap}
+.times dt i{font-size:12px;letter-spacing:.01em;color:var(--ink)}
+.times div::after{content:"";order:1;flex:1;border-bottom:.6px dotted var(--ink-3);transform:translateY(-2px)}
+.times dd{order:2;font:300 8.5px/1 var(--mono);letter-spacing:.14em;color:var(--ink)}
+/* 一件件事：轴上是它的图标，右边编号和时刻、法文和中文、哪几项动了多少 */
+.events{flex:1;min-height:0;margin:26px -22px 0 0;padding:6px 22px calc(var(--sab) + 30px) 36px;overflow-y:auto;touch-action:pan-y;list-style:none;border-top:.6px solid color-mix(in srgb,var(--hair) 45%,transparent);
+  -webkit-mask:linear-gradient(#000 calc(100% - 34px),transparent);mask:linear-gradient(#000 calc(100% - 34px),transparent)}
+.events{scrollbar-width:none}
+.events::-webkit-scrollbar{display:none}
+.events li{position:relative;padding:14px 0 12px}
+.events li:not(:last-child,.none)::before{content:"";position:absolute;left:-25px;top:40px;bottom:-12px;border-left:.6px dashed var(--hair)}
+.nd{position:absolute;left:-36px;top:12px;width:22px;height:22px;display:grid;place-items:center;color:var(--mark)}
+.nd .ic{width:19px;height:19px}
+.when{display:flex;align-items:baseline;gap:9px}
+.when time{font:300 7px/1 var(--mono);letter-spacing:.2em;color:var(--ink-2)}
+.what{display:flex;align-items:baseline;gap:9px;margin-top:8px;white-space:nowrap}
+.what i{font-size:15px;letter-spacing:.01em}
+.what span{font-size:9.5px;letter-spacing:.4em;color:var(--ink-2)}
+.moved{display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:10px;font-size:9px;letter-spacing:.3em;color:var(--ink-2)}
+.moved b{margin-left:2px;font:300 15px/1 var(--it);font-feature-settings:"lnum" 1;letter-spacing:.02em;color:var(--ink)}
+.moved b.dn{color:var(--ink-3)}
+.events .none{padding:30px 0 0;margin-left:-34px;font-size:9.5px;letter-spacing:.36em;color:var(--ink-3)}
+
+/* 纸条：一张真的纸，轻轻的影子，左上角一枚小方块 */
+.billet{z-index:26;display:grid;place-items:center;padding:24px;background:radial-gradient(circle,rgba(var(--halo),.34),rgba(var(--halo),.7));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.billet article{position:relative;width:84%;max-width:286px;padding:30px 26px 22px;border-radius:1.5px;background:linear-gradient(172deg,rgba(255,255,255,.9),rgba(255,255,255,0) 38%),var(--paper);
+  box-shadow:0 0 0 .5px var(--paper-edge),0 14px 34px var(--paper-shade);transform:translateY(10px) rotate(-1.2deg);transition:transform .38s var(--ease)}
+.night .billet article{background:linear-gradient(172deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%),var(--paper)}
+.billet.open article{transform:rotate(-.8deg)}
+.billet article::before{content:"";position:absolute;left:11px;top:11px;width:3.6px;height:3.6px;background:var(--lav)}
+.billet .hd{display:flex;align-items:baseline;gap:9px;margin-bottom:20px;font-size:8.5px;letter-spacing:.42em;color:var(--ink-2);white-space:nowrap}
+.billet .hd i{font-size:15px;letter-spacing:.01em;color:var(--ink)}
+.billet p{margin-bottom:22px;font:400 13px/1.95 var(--cn);letter-spacing:.1em;user-select:text;-webkit-user-select:text}
+.billet .hint{display:flex;align-items:baseline;gap:8px;font-size:8px;letter-spacing:.36em;color:var(--ink-3)}
+.billet .hint i{font:italic 300 12px/1 var(--it);letter-spacing:.06em}

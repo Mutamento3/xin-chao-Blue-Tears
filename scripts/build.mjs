@@ -3,15 +3,15 @@ import { build } from "esbuild";
 
 const read = async path => (await readFile(path, "utf8")).replaceAll("\r\n", "\n");
 const css = await Promise.all(
-  ["layout", "controls", "timeline", "metrics", "relics"].map(name => read("src/styles/" + name + ".css"))
+  ["fonts", "maree"].map(name => read("src/styles/" + name + ".css"))
 );
 const result = await build({
-  entryPoints: ["src/main.js"],
+  entryPoints: ["src/js/main.js"],
   bundle: true,
   write: false,
   format: "iife",
   charset: "utf8",
-  loader: { ".glsl": "text" },
+  loader: { ".png": "dataurl" },
 });
 const license = await read("LICENSE");
 const page = (await read("src/page.html"))
