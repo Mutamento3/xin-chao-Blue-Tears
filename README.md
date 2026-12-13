@@ -10,7 +10,7 @@
 
 版面、按钮和时间线与「流明的家」里正式接上心潮的那一页一致：雾白底、发丝线、空心小方块节点、法文与中文成对的标签，图标是同一套发丝线描。
 
-**[下载单文件网页](https://github.com/kamukurakuroha/heart-tide/releases/latest/download/index.html)**，保存后用支持 WebGL 的浏览器打开。也可以从仓库下载 ZIP，解压后双击根目录的 `index.html`。运行时无需联网或安装依赖。
+**[下载单文件网页](https://github.com/kamukurakuroha/xin-chao-Blue-Tears/releases/latest/download/index.html)**，保存后用支持 WebGL 的浏览器打开。也可以从仓库下载 ZIP，解压后双击根目录的 `index.html`。运行时无需联网或安装依赖。
 
 ## 页面上有什么
 
